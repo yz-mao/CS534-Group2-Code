@@ -26,7 +26,8 @@ Character n-grams transfer more consistently than word n-grams. Domain shift is 
 ## Repository structure
 
 ```text
-CS534_Codex/
+.
+├── README.md
 ├── raid_subset.csv
 └── raid_project/
     ├── run.py
@@ -47,7 +48,7 @@ CS534_Codex/
 
 ## Data
 
-Place `raid_subset.csv` in `CS534_Codex/`. The required columns are:
+Place `raid_subset.csv` in the repository root. The required columns are:
 
 ```text
 id, source_id, model, domain, generation, attack
@@ -73,7 +74,7 @@ python -m pip install torch transformers accelerate
 
 ## Running the experiments
 
-Run commands from `CS534_Codex/`.
+Run commands from the repository root.
 
 Start a fresh classical-model experiment:
 
@@ -107,7 +108,7 @@ STAGE=generator python raid_project/full_ood.py
 STAGE=domain python raid_project/full_ood.py
 ```
 
-The scripts save metrics, selected hyperparameters, splits, predictions, and feature caches under `CS534_Codex/raid_project/`. The experiment scripts should not be run concurrently against the same checkpoint directory.
+The scripts save metrics, selected hyperparameters, splits, predictions, and feature caches under `raid_project/`. The experiment scripts should not be run concurrently against the same checkpoint directory.
 
 ## Verification
 
