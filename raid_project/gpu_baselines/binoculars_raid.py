@@ -107,6 +107,9 @@ def export(output, scored, refs):
             "complete_holdouts": int(group.complete.sum()),
             "binoculars_macro_auc": group.binoculars_auc.mean() if complete else None,
             "l2_hash_all_macro_auc": group.l2_hash_all_matched_auc.mean() if complete else None,
+            # SD across held-out environments (ddof=1; NaN for the single ID test).
+            "binoculars_env_sd": group.binoculars_auc.std(ddof=1) if complete else None,
+            "l2_hash_all_env_sd": group.l2_hash_all_matched_auc.std(ddof=1) if complete else None,
         })
     atomic_csv(pd.DataFrame(mac), output / "macro_auroc.csv")
     pred = refs["ID", "all"][["y"]].join(scored)

@@ -144,6 +144,9 @@ def evaluate(db, split, refs, output):
     ], ignore_index=True)
     atomic_csv(predictions, output / "predictions.csv.gz", compression="gzip")
     macro = results.groupby("setting")[["auc", "l2_auc", "binoculars_auc"]].mean().reset_index()
+    # SD across held-out environments (ddof=1; NaN for the single ID test), reported next to each macro.
+    spread = results.groupby("setting")[["auc", "l2_auc", "binoculars_auc"]].std(ddof=1).add_suffix("_env_sd").reset_index()
+    macro = macro.merge(spread, on="setting")
     macro["complete_holdouts"] = macro.setting.map(results.setting.value_counts())
     atomic_csv(macro, output / "macro_auroc.csv")
     test_seconds = features.loc[refs["ID", "all"].index, "elapsed"].sum()
